@@ -21,11 +21,12 @@ jobs:
       matrix:
         include:
           - name: Linux arm64
-            os: ubuntu-24.04-arm
+            os: ubuntu-26.04-arm
 
           - name: Linux x86_64
             os: ubuntu-latest
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     name: "${{ matrix.name }} Flatpak"
     steps:
       - name: Checkout
@@ -33,7 +34,7 @@ jobs:
 
       - name: Linux Flatpak build
         run: |
-          sudo apt install -y --no-install-recommends elfutils flatpak-builder
+          sudo apt install -Uy --no-install-recommends elfutils flatpak-builder
 
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
